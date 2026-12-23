@@ -1,0 +1,38 @@
+.wrap {
+    --surface: #fcfcff;
+    --ink: #0b0d3f;
+    --muted: #555b80;
+    --accent: #4f46e5;
+    --line: #dfe1f4;
+    --highlight: #eef0ff;
+    --meter: #6366f1;
+    --success: #176842;
+    --brand-gradient: linear-gradient(90deg, #2563eb, #7c3aed);
+    min-height: 100svh;
+    background-color: var(--surface);
+    font-family: "Geist Variable", "Malgun Gothic", sans-serif;
+    color: var(--ink);
+    color-scheme: light;
+
+    &[data-theme="dark"] {
+        --surface: #0c0f24;
+        --ink: #e8eaff;
+        --muted: #a9aed6;
+        --accent: #a5b4fc;
+        --line: #2c3159;
+        --highlight: #1c2147;
+        --meter: #8b93f8;
+        --success: #47da86;
+        color-scheme: dark;
+    }
+
+    & :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+    }
+
+    & a:hover,
+    & button:hover {
+        color: var(--accent);
+    }
+}

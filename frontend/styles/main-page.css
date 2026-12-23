@@ -1,0 +1,19 @@
+.main-page-banner {
+    position: relative;
+}
+
+.main-page-banner::before,
+.main-page-banner::after {
+    position: absolute;
+    inset: 0;
+    background: currentColor;
+    content: "";
+}
+
+.main-page-banner::before {
+    clip-path: polygon(0 0, 100% calc(100% - 1px), 100% 100%, 0 1px);
+}
+
+.main-page-banner::after {
+    clip-path: polygon(0 calc(100% - 1px), 100% 0, 100% 1px, 0 100%);
+}

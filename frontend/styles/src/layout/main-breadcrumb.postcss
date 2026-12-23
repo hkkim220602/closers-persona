@@ -1,0 +1,59 @@
+.main-breadcrumb {
+    margin-bottom: 20px;
+
+    & ol {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 4px 2px;
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--muted);
+    }
+
+    & li {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        min-width: 0;
+    }
+
+    & a,
+    & li > span {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 2px 4px;
+        border-radius: 6px;
+    }
+
+    & a:hover {
+        background: var(--highlight);
+    }
+
+    & svg {
+        flex: none;
+        width: 14px;
+        height: 14px;
+    }
+
+    & li > svg {
+        opacity: 0.6;
+    }
+
+    & [aria-current="page"] {
+        font-weight: 700;
+        color: var(--ink);
+    }
+}
+
+@media screen and (width < 1024px) {
+    .main-breadcrumb {
+        margin-bottom: 14px;
+
+        & ol {
+            font-size: 12px;
+        }
+    }
+}

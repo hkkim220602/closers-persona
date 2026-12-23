@@ -1,0 +1,30 @@
+# Node / React
+node_modules/
+dist/
+
+# Next.js
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# Python / FastAPI
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 로컬 환경 설정
+.env
+.env.*
+!.env.example
+
+# Vercel 로컬 설정
+.vercel/
+
+vault/
+
+# 회원 임시 비밀번호(평문)가 들어 있어 커밋하지 않는다
+backend/spokes/admin/member/data/members.csv
+
+# PostCSS 컴파일 결과 (npm run styles:* 로 생성)
+frontend/public/styles/

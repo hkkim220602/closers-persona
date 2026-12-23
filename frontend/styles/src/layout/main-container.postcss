@@ -1,0 +1,32 @@
+.main {
+    &-container {
+        &-inner {
+            position: relative;
+        }
+
+        &-content {
+            max-width: 1650px;
+            margin-right: auto;
+            margin-left: auto;
+            padding-right: 25px;
+            padding-left: 25px;
+            padding-block: 43px 48px;
+
+            & h2 {
+                margin-bottom: 34px;
+                font-size: 17px;
+                font-weight: 750;
+            }
+        }
+    }
+}
+
+@media screen and (width < 1024px) {
+    .main-container-content {
+        padding-top: 22px;
+
+        & h2 {
+            margin-bottom: 16px;
+        }
+    }
+}

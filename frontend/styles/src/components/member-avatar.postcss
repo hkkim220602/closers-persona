@@ -1,0 +1,25 @@
+/* 회원 아바타 (마이페이지·라운지 공용): 이미지가 없으면 이름 첫 글자를 둥근 그라디언트 위에 보여 준다 */
+
+.member-avatar {
+    position: relative;
+    display: inline-grid;
+    flex: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #8b5cf6, #c026d3);
+    font-weight: 700;
+    line-height: 1;
+    color: #fff;
+    place-items: center;
+
+    &.is-image {
+        /* 올린 이미지는 모양 그대로 (둥글게 자르거나 배경을 깔지 않는다) */
+        border-radius: 0;
+        background: none;
+    }
+
+    & img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}

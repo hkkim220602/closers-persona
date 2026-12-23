@@ -1,0 +1,695 @@
+/* 서울시 CCTV 실습 단계 화면(01~08) */
+
+.seoul-lesson {
+    &-subtitle {
+        margin-top: 8px;
+        font-size: 17px;
+        font-weight: 800;
+    }
+
+    &-lead {
+        font-size: 15px;
+        font-weight: 700;
+    }
+
+    &-text {
+        font-size: 14px;
+        line-height: 1.75;
+        color: var(--muted);
+
+        & strong {
+            color: var(--ink);
+        }
+
+        & a {
+            color: var(--ink);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+
+            &:hover {
+                color: var(--accent);
+            }
+        }
+
+        &.is-muted {
+            font-size: 13px;
+        }
+    }
+
+    &-divider {
+        border: 0;
+        border-top: 1px solid var(--line);
+    }
+
+    /* 그리드 */
+
+    &-grid {
+        display: grid;
+        gap: 12px;
+
+        &.is-2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        &.is-3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        &.is-4 {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+    }
+
+    /* 카드 */
+
+    &-card {
+        display: grid;
+        align-content: start;
+        gap: 12px;
+        padding: 18px 20px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--surface);
+
+        &-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 15px;
+            font-weight: 800;
+
+            & svg {
+                width: 18px;
+                height: 18px;
+                color: var(--accent);
+            }
+        }
+    }
+
+    /* 표 */
+
+    &-table {
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface);
+
+        & table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        & th,
+        & td {
+            padding: 11px 14px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        & th {
+            background: var(--highlight);
+            font-weight: 700;
+        }
+
+        & tbody tr + tr td {
+            border-top: 1px solid var(--line);
+        }
+
+        & .is-muted {
+            color: var(--muted);
+        }
+
+        & code {
+            padding: 2px 6px;
+            border-radius: 6px;
+            background: var(--highlight);
+            font-size: 12px;
+        }
+
+        &.is-plain {
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+
+            & th {
+                border-bottom: 1px solid var(--line);
+                background: transparent;
+            }
+        }
+    }
+
+    /* 키워드·알약 */
+
+    &-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+
+        & li {
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: var(--highlight);
+            font-size: 12px;
+            color: var(--muted);
+        }
+    }
+
+    &-pills li {
+        padding: 8px 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+        font-size: 13px;
+        text-align: center;
+    }
+
+    &-bullets {
+        display: grid;
+        gap: 6px;
+        padding-left: 1.25em;
+        font-size: 14px;
+        list-style: disc;
+    }
+
+    &-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: auto;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+
+        & svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        &:hover {
+            color: var(--accent);
+        }
+    }
+
+    /* 01 데이터 카드 */
+
+    &-datasets {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    &-dataset {
+        display: grid;
+        grid-template-rows: auto 1fr;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--surface);
+        transition:
+            box-shadow 0.2s,
+            transform 0.2s;
+
+        &:hover {
+            box-shadow: 0 12px 28px rgb(0 0 0 / 10%);
+            transform: translateY(-2px);
+        }
+
+        &-visual {
+            display: grid;
+            place-items: center;
+            height: 150px;
+            background: var(--highlight);
+
+            & svg {
+                box-sizing: content-box;
+                width: 40px;
+                height: 40px;
+                padding: 22px;
+                border: 1px solid var(--line);
+                border-radius: 50%;
+                background: var(--surface);
+                color: var(--accent);
+            }
+        }
+
+        &-body {
+            display: grid;
+            grid-template-rows: auto auto auto auto 1fr;
+            gap: 10px;
+            padding: 18px 20px 22px;
+
+            & h3 {
+                font-size: 17px;
+                font-weight: 800;
+                text-align: center;
+            }
+
+            & > p:not([class]) {
+                font-size: 13px;
+                line-height: 1.65;
+                color: var(--muted);
+            }
+        }
+
+        &-source {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--muted);
+
+            & span::before {
+                margin-right: 8px;
+                content: "·";
+            }
+        }
+    }
+
+    /* 흐름도 */
+
+    &-flow,
+    &-pipeline {
+        display: grid;
+        gap: 6px;
+    }
+
+    &-node {
+        display: grid;
+        justify-items: center;
+        gap: 4px;
+        padding: 14px 16px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface);
+        font-size: 13px;
+        text-align: center;
+
+        & > svg {
+            width: 20px;
+            height: 20px;
+            color: var(--accent);
+        }
+
+        & > strong {
+            font-size: 14px;
+        }
+
+        & > span {
+            color: var(--muted);
+        }
+
+        & > code {
+            margin-top: 4px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            background: var(--surface);
+            font-size: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        & > ul {
+            width: 100%;
+            margin-top: 6px;
+        }
+
+        &.is-accent {
+            border-color: transparent;
+            background: var(--highlight);
+        }
+
+        &.is-muted {
+            border-color: transparent;
+            background: color-mix(in srgb, var(--muted) 14%, var(--surface));
+        }
+
+        &.is-primary {
+            border-color: transparent;
+            background: color-mix(in srgb, var(--success) 14%, var(--surface));
+
+            & > strong {
+                color: var(--success);
+            }
+        }
+
+        &.is-success {
+            border-color: transparent;
+            background: color-mix(in srgb, var(--success) 12%, var(--surface));
+        }
+
+        &.is-bare {
+            border-color: transparent;
+            background: transparent;
+        }
+    }
+
+    &-arrow {
+        font-size: 13px;
+        line-height: 1;
+        text-align: center;
+        color: var(--muted);
+    }
+
+    /* 세 자료가 하나로 모이는 연결선 */
+    &-join {
+        height: 18px;
+        margin-inline: calc(100% / 6);
+        border: 1px solid var(--muted);
+        border-top: 0;
+    }
+
+    /* 03 분석 흐름 */
+
+    &-steps {
+        gap: 4px;
+        padding: 14px;
+
+        & li {
+            display: grid;
+            grid-template-columns: 180px minmax(0, 1fr);
+            gap: 12px;
+            padding: 10px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+
+            & span {
+                color: var(--muted);
+            }
+
+            &.is-highlight {
+                background: color-mix(in srgb, var(--success) 12%, var(--surface));
+                color: var(--success);
+
+                & span {
+                    color: var(--success);
+                }
+            }
+        }
+    }
+
+    /* 02 프로파일링 */
+
+    &-profile {
+        & dl {
+            display: grid;
+
+            & div {
+                display: flex;
+                justify-content: space-between;
+                gap: 12px;
+                padding: 9px 0;
+                border-bottom: 1px solid var(--line);
+                font-size: 13px;
+            }
+
+            & dt {
+                color: var(--muted);
+            }
+
+            & dd {
+                font-weight: 600;
+                text-align: right;
+            }
+        }
+
+        &-total {
+            display: grid;
+            gap: 2px;
+            margin-top: auto;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: var(--highlight);
+
+            & span {
+                font-size: 12px;
+                color: var(--muted);
+            }
+
+            & strong {
+                font-size: 14px;
+            }
+        }
+    }
+
+    /* 04 요약·지표 */
+
+    &-stat {
+        gap: 6px;
+
+        & dt {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        & dd {
+            font-size: 18px;
+            font-weight: 800;
+        }
+    }
+
+    &-example {
+        & dt {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        & dd {
+            font-weight: 700;
+        }
+    }
+
+    &-metric {
+        gap: 4px;
+        font-size: 13px;
+
+        & small {
+            font-size: 12px;
+            color: var(--muted);
+        }
+    }
+
+    /* 05 그래프 탭 */
+
+    &-tabs {
+        display: grid;
+        gap: 12px;
+
+        & [role="tablist"] {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        & [role="tab"] {
+            min-height: 34px;
+            padding: 6px 12px;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            background: var(--surface);
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--ink);
+
+            &:hover {
+                border-color: var(--accent);
+            }
+
+            &[aria-selected="true"] {
+                border-color: transparent;
+                background: var(--brand-gradient);
+                color: #fff;
+            }
+        }
+    }
+
+    &-chart {
+        justify-items: center;
+
+        & > p {
+            justify-self: stretch;
+        }
+
+        & a {
+            display: block;
+            width: min(100%, 600px);
+            padding: 12px;
+            border-radius: 14px;
+            background: #fff;
+        }
+
+        & img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        & small {
+            font-size: 12px;
+            color: var(--muted);
+        }
+    }
+
+    /* 06 폴더 구조·호출 흐름 */
+
+    &-tree {
+        font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+        font-size: 12px;
+
+        & > ul {
+            margin-top: 10px;
+            padding-left: 14px;
+        }
+
+        & details > ul {
+            margin: 4px 0 8px 5px;
+            padding-left: 14px;
+            border-left: 1px solid var(--line);
+            color: var(--muted);
+        }
+
+        & summary {
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        & li {
+            padding: 2px 0;
+        }
+    }
+
+    &-branches {
+        display: grid;
+        gap: 10px;
+        margin-left: 20px;
+        padding-left: 30px;
+        border-left: 1px solid var(--ink);
+
+        & li {
+            position: relative;
+            display: grid;
+            gap: 4px;
+            padding: 12px 14px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            font-size: 12px;
+
+            &::before {
+                position: absolute;
+                top: 50%;
+                left: -31px;
+                width: 30px;
+                border-top: 1px solid var(--ink);
+                content: "";
+            }
+
+            & strong {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                font-size: 13px;
+
+                & svg {
+                    width: 15px;
+                    height: 15px;
+                    color: var(--muted);
+                }
+
+                & span {
+                    font-weight: 500;
+                    color: var(--muted);
+                }
+            }
+
+            & p {
+                color: var(--muted);
+            }
+        }
+    }
+
+    /* 코드 블록 (테마와 관계없이 어두운 바탕) */
+
+    &-code {
+        overflow-x: auto;
+        margin: 0;
+        padding: 16px 18px;
+        border-radius: 14px;
+        background: #1e1e24;
+        font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+        font-size: 13px;
+        line-height: 1.7;
+        color: #f4f4f8;
+
+        & figcaption {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 10px;
+            font-family: inherit;
+
+            & svg {
+                width: 14px;
+                height: 14px;
+            }
+        }
+
+        & pre {
+            margin: 0;
+        }
+    }
+
+    /* 08 수식 */
+
+    &-math {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        font-family: "Cambria Math", "Times New Roman", serif;
+        font-size: 19px;
+
+        & var {
+            font-style: italic;
+        }
+    }
+
+    &-sum {
+        display: inline-grid;
+        justify-items: center;
+        line-height: 1;
+
+        & > span {
+            font-size: 30px;
+        }
+
+        & small {
+            font-size: 11px;
+        }
+    }
+}
+
+/* 모바일 */
+@media screen and (width < 768px) {
+    .seoul-lesson {
+        &-grid.is-2,
+        &-grid.is-3,
+        &-datasets {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        &-grid.is-4 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        &-join {
+            display: none;
+        }
+
+        &-steps li {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 2px;
+            border-radius: 12px;
+        }
+    }
+}

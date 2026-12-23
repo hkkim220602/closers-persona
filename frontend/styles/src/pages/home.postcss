@@ -1,0 +1,454 @@
+.dashboard {
+    &-practice {
+        &-card {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: #fff;
+            overflow: hidden;
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+
+            &:hover,
+            &:focus-within {
+                box-shadow: 0 14px 30px #0b0d3f1f;
+                transform: translateY(-4px);
+            }
+        }
+
+        &-thumb {
+            position: relative;
+            aspect-ratio: 16 / 9;
+
+            & img {
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+
+        &-badge {
+            position: absolute;
+            bottom: -22px;
+            left: 20px;
+            display: grid;
+            width: 48px;
+            height: 48px;
+            border: 3px solid #fff;
+            border-radius: 50%;
+            background: var(--brand-gradient);
+            color: #fff;
+            box-shadow: 0 4px 12px #0b0d3f33;
+            place-items: center;
+
+            & svg {
+                width: 22px;
+                height: 22px;
+            }
+        }
+
+        &-body {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            padding: 32px 20px 22px;
+        }
+
+        &-meta {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            font-size: 11px;
+            color: var(--muted);
+
+            & strong {
+                font-weight: 750;
+                color: var(--ink);
+            }
+        }
+
+        &-card h2 {
+            margin-top: 14px;
+            margin-bottom: 0;
+            font-size: 18px;
+            font-weight: 800;
+            line-height: 1.45;
+            text-align: center;
+            word-break: keep-all;
+            text-wrap: balance;
+        }
+
+        &-desc {
+            margin-top: 12px;
+            font-size: 13px;
+            line-height: 1.65;
+            color: var(--muted);
+            word-break: keep-all;
+        }
+
+        &-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 14px;
+            list-style: none;
+
+            & li {
+                padding: 5px 9px;
+                border-radius: 6px;
+                background: var(--highlight);
+                font-size: 11px;
+                font-weight: 600;
+            }
+        }
+
+        &-link {
+            display: inline-flex;
+            align-items: center;
+            align-self: flex-start;
+            gap: 8px;
+            margin-top: auto;
+            padding-top: 22px;
+            font-size: 13px;
+            font-weight: 750;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+
+            & svg {
+                width: 14px;
+                height: 14px;
+                transition: transform 0.2s ease;
+            }
+
+            &:hover svg {
+                transform: translateX(3px);
+            }
+        }
+    }
+
+    &-assistant > a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 9px;
+        padding: 12px;
+        border-radius: 6px;
+        background: #0b0d3f;
+        font-size: 13px;
+        font-weight: 750;
+        color: #fff;
+    }
+
+    &-assistant > a:hover {
+        background: var(--brand-gradient);
+        color: #fff;
+    }
+
+    &-assistant > a svg,
+    &-back svg {
+        width: 13px;
+        height: 13px;
+    }
+
+    &-back {
+        display: flex;
+        justify-content: flex-end;
+        font-size: 11px;
+        color: var(--accent);
+        margin-block: 20px 12px;
+
+        & a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+    }
+
+    &-projects {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    &-card {
+        position: relative;
+        display: flex;
+        align-items: end;
+        /* 학습내용 썸네일은 정사각형 이미지에 맞춰 카드도 정사각형으로 둔다 */
+        aspect-ratio: 1 / 1;
+        min-height: 168px;
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        background: #10133a;
+        color: #fff;
+        overflow: hidden;
+        isolation: isolate;
+
+        &:target {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        &-art,
+        &::after {
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+        }
+
+        /* 학습내용 썸네일: 카드 전체를 덮고, 마우스를 올리면 살짝 확대 */
+
+        &-art {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.3s ease;
+            object-fit: cover;
+        }
+
+        &:hover &-art,
+        &:focus-visible &-art {
+            transform: scale(1.04);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        &::after {
+            background: linear-gradient(180deg, #0a0c2e00 8%, #0a0c2ede 68%, #0a0c2e 100%);
+            content: "";
+        }
+
+        &-copy {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            & svg {
+                flex: none;
+                width: 22px;
+                height: 22px;
+                color: #a5b4fc;
+            }
+        }
+
+        & h3 {
+            font-size: 15px;
+            font-weight: 750;
+        }
+
+        & p {
+            margin-top: 3px;
+            font-size: 11px;
+        }
+    }
+
+    &-assistant {
+        margin-top: 28px;
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+
+        & h1,
+        & h2 {
+            margin-bottom: 4px;
+        }
+
+        & h1 {
+            font-size: 17px;
+            font-weight: 750;
+        }
+    }
+}
+
+/* 학습내용 카드는 링크라서 전역 .wrap a:hover 보라색 글자 대신 흰색을 유지한다 */
+
+.wrap .dashboard-card:is(:hover, :focus-visible) {
+    color: #fff;
+}
+
+/* Dark */
+
+.wrap[data-theme="dark"] {
+    .dashboard-practice {
+        &-card {
+            background: var(--highlight);
+        }
+
+        &-badge {
+            border-color: var(--highlight);
+        }
+
+        &-tags li {
+            background: var(--surface);
+        }
+    }
+}
+
+/* Tablet + Mobile */
+@media screen and (width < 1024px) {
+    .dashboard {
+        &-projects {
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+        }
+    }
+}
+
+/* 실습 프로젝트 슬라이더: 데스크톱 3장 · 태블릿 2장 · 모바일 1장(좌우 살짝 보임) */
+
+.practice-slider {
+    --gap: 20px;
+    --peek: 0%;
+    --per-view: 3;
+    --slide-size: calc((100% - (var(--per-view) - 1) * var(--gap) - 2 * var(--peek)) / var(--per-view));
+    display: grid;
+    gap: 16px;
+
+    /* 카드의 hover 들림·그림자가 잘리지 않도록 위아래 여백을 둔다 */
+
+    &-viewport {
+        margin: -10px 0 -24px;
+        padding: 10px 0 24px;
+        overflow: hidden;
+        cursor: grab;
+        user-select: none;
+        touch-action: pan-y;
+
+        &:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        &.is-dragging {
+            cursor: grabbing;
+        }
+
+        & img {
+            -webkit-user-drag: none;
+        }
+    }
+
+    &-track {
+        display: flex;
+        gap: var(--gap);
+        transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+        will-change: transform;
+    }
+
+    &-slide {
+        display: flex;
+        flex: 0 0 var(--slide-size);
+        min-width: 0;
+        transition:
+            transform 0.4s ease,
+            opacity 0.4s ease;
+    }
+
+    &-controls {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+    }
+
+    &-arrow,
+    &-play {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        height: 38px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+        font: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--ink);
+        box-shadow: 0 4px 12px #0b0d3f14;
+        cursor: pointer;
+
+        &:hover {
+            border-color: var(--accent);
+        }
+
+        & svg {
+            width: 18px;
+            height: 18px;
+        }
+    }
+
+    &-arrow {
+        width: 38px;
+    }
+
+    &-play {
+        padding: 0 14px 0 12px;
+
+        & svg {
+            width: 15px;
+            height: 15px;
+        }
+    }
+
+    &-dots {
+        display: flex;
+        gap: 8px;
+        list-style: none;
+
+        & button {
+            width: 8px;
+            height: 8px;
+            padding: 0;
+            border: 0;
+            border-radius: 999px;
+            background: var(--line);
+            cursor: pointer;
+            transition:
+                width 0.3s ease,
+                background 0.3s ease;
+
+            &[aria-current="true"] {
+                width: 24px;
+                background: var(--brand-gradient);
+            }
+        }
+    }
+}
+
+/* 태블릿: 2장 + 좌우 살짝 */
+@media screen and (768px <= width < 1024px) {
+    .practice-slider {
+        --per-view: 2;
+        --peek: 4%;
+        --gap: 16px;
+    }
+}
+
+/* 모바일: 가운데 1장 기준, 좌우 카드는 작고 흐리게 살짝 보인다 */
+@media screen and (width < 768px) {
+    .practice-slider {
+        --per-view: 1;
+        --peek: 12%;
+        --gap: 10px;
+
+        &-slide:not(.is-current) {
+            opacity: 0.55;
+            transform: scale(0.92);
+        }
+    }
+}
+
+/* 움직임 줄이기 설정: 슬라이드 이동 애니메이션을 사실상 없앤다 */
+@media (prefers-reduced-motion: reduce) {
+    .practice-slider-track,
+    .practice-slider-slide {
+        transition-duration: 0.01ms;
+    }
+}

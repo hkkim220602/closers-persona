@@ -1,0 +1,822 @@
+.seoul-cctv {
+    display: grid;
+    gap: 24px;
+    width: min(100%, 960px);
+    color: var(--ink);
+    margin-inline: auto;
+
+    &-hero {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 16px;
+        background: #0b1a3a;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+    }
+
+    /* 목차 */
+
+    &-toc {
+        display: grid;
+        gap: 12px;
+
+        &-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-self: end;
+            gap: 6px;
+            min-height: 40px;
+            padding: 8px 16px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: var(--surface);
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+
+            &:hover {
+                border-color: var(--accent);
+            }
+
+            &[aria-expanded="true"] {
+                border-color: var(--ink);
+                background: var(--ink);
+                color: var(--surface);
+            }
+
+            & svg {
+                width: 16px;
+                height: 16px;
+            }
+        }
+
+        &-panel {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px 24px;
+            padding: 22px 16px;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: var(--surface);
+
+            &[hidden] {
+                display: none;
+            }
+        }
+
+        &-group {
+            display: grid;
+            align-content: start;
+            gap: 8px;
+
+            & > strong {
+                padding-inline: 8px;
+                font-size: 14px;
+                font-weight: 700;
+            }
+
+            & ol {
+                display: grid;
+                gap: 2px;
+            }
+
+            & a {
+                display: flex;
+                gap: 12px;
+                padding: 10px 8px;
+                border-radius: 12px;
+                font-size: 14px;
+                color: var(--muted);
+
+                & > span {
+                    flex: none;
+                }
+
+                &:hover,
+                &:focus-visible,
+                &[aria-current="page"] {
+                    background: var(--highlight);
+                    font-weight: 700;
+                    color: var(--ink);
+                }
+            }
+        }
+    }
+
+    /* 프로젝트 헤더 */
+
+    &-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--line);
+
+        & > svg {
+            flex: none;
+            width: 34px;
+            height: 34px;
+            color: var(--accent);
+        }
+
+        & h1 {
+            font-size: clamp(21px, 3vw, 28px);
+            font-weight: 800;
+            line-height: 1.35;
+        }
+
+        & p {
+            margin-top: 2px;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        & > span {
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: var(--highlight);
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+        }
+    }
+
+    &-section {
+        display: grid;
+        gap: 16px;
+
+        & h2 {
+            margin-bottom: 0;
+            font-size: 20px;
+            font-weight: 800;
+        }
+    }
+
+    /* 시뮬레이션 설정 */
+
+    &-form {
+        display: grid;
+        gap: 14px;
+        padding: 18px 20px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--surface);
+
+        &-head {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            & svg {
+                width: 18px;
+                height: 18px;
+                color: var(--accent);
+            }
+
+            & h3 {
+                font-size: 15px;
+                font-weight: 700;
+            }
+
+            & > span {
+                padding: 3px 10px;
+                border-radius: 999px;
+                background: var(--highlight);
+                font-size: 12px;
+                color: var(--muted);
+            }
+        }
+
+        /* 배분 연도 · 목표 · 최소 · 최대 · 전략을 한 줄에 둔다 */
+        &-grid {
+            display: grid;
+            grid-template-columns: minmax(72px, 0.6fr) repeat(3, minmax(0, 1fr)) minmax(0, 1fr);
+            gap: 12px 16px;
+            align-items: end;
+        }
+
+        &-actions {
+            display: flex;
+            gap: 6px;
+            margin-left: auto;
+        }
+
+        &-result {
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: var(--highlight);
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--accent);
+
+            &.is-error {
+                background: #fef2f2;
+                color: #dc2626;
+            }
+        }
+
+        /* 결과 표: 높이를 제한하고 넘치면 표 안에서 스크롤한다 */
+        &-result-table {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        &-note {
+            font-size: 12px;
+            color: var(--muted);
+        }
+    }
+
+    /* 전송 결과: 자치구별 배분표 (모바일에서는 가로 스크롤) */
+    &-allocation {
+        display: grid;
+        gap: 10px;
+        overflow-x: auto;
+
+        & table {
+            width: 100%;
+            min-width: 420px;
+            border-collapse: collapse;
+            font-size: 13px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        & th,
+        & td {
+            padding: 7px 10px;
+            border-bottom: 1px solid var(--line);
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        & thead th {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        /* 순위 · 자치구 */
+        & th:nth-child(-n + 2),
+        & td:nth-child(-n + 2) {
+            text-align: left;
+        }
+
+        & tbody th {
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        & strong {
+            font-weight: 800;
+            color: var(--accent);
+        }
+    }
+
+    /* 배분 전략 선택 (shadcn/ui Select): 입력칸과 같은 모양의 버튼 + 체크 표시가 있는 둥근 목록 */
+    &-strategy-trigger {
+        justify-content: space-between;
+        width: 100%;
+        height: 38px;
+        padding: 0 12px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--surface);
+        font-size: 14px;
+        color: var(--ink);
+        cursor: pointer;
+
+        &:hover,
+        &[data-popup-open] {
+            border-color: var(--accent);
+        }
+    }
+
+    &-strategy-options {
+        min-width: 172px;
+        padding: 6px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface);
+        box-shadow: 0 12px 32px rgb(11 13 63 / 12%);
+        color: var(--ink);
+
+        & [data-slot="select-item"] {
+            padding: 8px 36px 8px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            color: var(--ink);
+            cursor: pointer;
+
+            &[data-highlighted] {
+                background: var(--highlight);
+                color: var(--ink);
+            }
+
+            & svg {
+                color: var(--muted);
+            }
+        }
+    }
+
+    &-field {
+        display: grid;
+        gap: 8px;
+
+        & > span {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 600;
+
+            & output {
+                font-weight: 700;
+                font-variant-numeric: tabular-nums;
+            }
+        }
+
+        & input,
+        & select {
+            width: 100%;
+            height: 38px;
+            padding: 0 12px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            outline: none;
+            background: var(--surface);
+            font: inherit;
+            font-size: 14px;
+            color: var(--ink);
+            transition: border-color 0.2s;
+
+            &:focus {
+                border-color: var(--accent);
+            }
+        }
+
+        /* 슬라이더: 진행 막대처럼 보이도록 테두리 없이 표시한다 */
+        &-range input {
+            height: 38px;
+            padding: 0;
+            border: 0;
+            background: none;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+    }
+
+    &-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 40px;
+        padding: 0 16px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--surface);
+        font: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--ink);
+        cursor: pointer;
+
+        & svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* SHOMNU 브랜드 색 (form-head의 보라색 아이콘 색보다 우선하도록 svg에 직접 지정) */
+        &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        &-send {
+            border-color: transparent;
+            background: var(--brand-gradient);
+            color: #fff;
+
+            & svg {
+                color: #fff;
+            }
+
+            &:hover {
+                opacity: 0.9;
+            }
+        }
+
+        &-primary {
+            border-color: transparent;
+            background: var(--brand-gradient);
+            color: #fff;
+
+            &:hover {
+                opacity: 0.9;
+            }
+        }
+    }
+
+    /* 지도와 요약 */
+
+    &-map-board {
+        display: grid;
+        gap: 12px;
+    }
+
+    /* 09 화면 전환 탭: 자치구 지도 · 범죄 상관관계 · 유형별 히트맵 */
+    &-views {
+        display: grid;
+        gap: 14px;
+
+        &-list {
+            display: flex;
+            gap: 4px;
+            border-bottom: 1px solid var(--line);
+
+            & [role="tab"] {
+                margin-bottom: -1px;
+                padding: 8px 14px;
+                border: 0;
+                border-bottom: 2px solid transparent;
+                background: none;
+                font: inherit;
+                font-size: 13px;
+                font-weight: 600;
+                color: var(--muted);
+                cursor: pointer;
+
+                &:hover {
+                    color: var(--ink);
+                }
+
+                &[aria-selected="true"] {
+                    border-bottom-color: var(--accent);
+                    font-weight: 800;
+                    color: var(--ink);
+                }
+            }
+        }
+
+        & [role="tabpanel"][hidden] {
+            display: none;
+        }
+    }
+
+    /* 09 하단: 배분 최적화에서 AI 에이전트로 확장 */
+    &-roadmap {
+        display: grid;
+        gap: 12px;
+        margin-top: 12px;
+
+        & h3 {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--ink);
+        }
+
+        & ol {
+            display: grid;
+            gap: 8px;
+            padding: 16px;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: var(--surface);
+            list-style: none;
+        }
+
+        & li {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        & li img {
+            flex: none;
+            width: 96px;
+            height: 64px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        & li strong {
+            display: block;
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--ink);
+        }
+
+        & li small {
+            display: block;
+            margin: 2px 0 4px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        & li p,
+        & > p {
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--muted);
+        }
+
+        &-icon {
+            display: grid;
+            flex: none;
+            width: 96px;
+            height: 64px;
+            border-radius: 10px;
+            background: var(--highlight);
+            color: var(--accent);
+            place-items: center;
+
+            & svg {
+                width: 28px;
+                height: 28px;
+            }
+        }
+
+        &-arrow {
+            justify-content: center;
+            color: var(--muted);
+
+            & svg {
+                width: 16px;
+                height: 16px;
+            }
+        }
+    }
+
+    &-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    &-stat {
+        padding: 18px 20px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--surface);
+
+        & span {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        & strong {
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        & small {
+            margin-left: 6px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: var(--highlight);
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--accent);
+            vertical-align: middle;
+        }
+    }
+
+    &-panel {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--surface);
+        overflow: hidden;
+
+        &-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--line);
+
+            & h3 {
+                font-size: 16px;
+                font-weight: 700;
+            }
+
+            & p {
+                margin-left: auto;
+                font-size: 13px;
+                color: var(--muted);
+            }
+        }
+
+        &-desc {
+            padding: 12px 20px 0;
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--muted);
+        }
+    }
+
+    &-icon {
+        display: grid;
+        flex: none;
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: var(--highlight);
+        color: var(--accent);
+        place-items: center;
+
+        & svg {
+            width: 18px;
+            height: 18px;
+        }
+    }
+
+    &-map {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 240px;
+        height: 520px;
+
+        & iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+    }
+
+    /* 지도 오른쪽: 마우스를 올린 자치구의 지표를 항목별 막대로 보여 준다 */
+    &-meter {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 16px;
+        border-left: 1px solid var(--line);
+        background: var(--surface);
+        font-size: 12px;
+        color: var(--muted);
+        overflow-y: auto;
+
+        & b {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        &-district {
+            min-height: 1.5em;
+            font-size: 16px;
+            font-weight: 750;
+            color: var(--ink);
+        }
+
+        & ul {
+            display: grid;
+            gap: 12px;
+            margin: 6px 0;
+            list-style: none;
+        }
+
+        & li {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 5px 8px;
+            align-items: baseline;
+
+            & strong {
+                font-size: 13px;
+                font-weight: 750;
+                color: var(--ink);
+                font-variant-numeric: tabular-nums;
+            }
+        }
+
+        &-track {
+            position: relative;
+            height: 8px;
+            border-radius: 4px;
+            background: var(--line);
+            overflow: hidden;
+            grid-column: 1 / -1;
+
+            /* 범례 색을 전체에 깔고, 값만큼만 왼쪽부터 보이게 자른다 */
+            & i {
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(to right, var(--meter-colors));
+                clip-path: inset(0 calc((1 - var(--meter-ratio)) * 100%) 0 0);
+                transition: clip-path 0.35s ease;
+            }
+        }
+
+        /* 하단: 지도 색 범례 (낮음 → 높음) */
+        &-legend {
+            display: grid;
+            gap: 5px;
+            margin-top: auto;
+            padding-top: 12px;
+            border-top: 1px solid var(--line);
+
+            & > i {
+                height: 10px;
+                border-radius: 5px;
+                background: linear-gradient(to right, var(--meter-colors));
+            }
+
+            & > div {
+                display: flex;
+                justify-content: space-between;
+            }
+        }
+
+        &-dot {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+
+            &::before {
+                width: 9px;
+                height: 9px;
+                border: 2px solid #fff;
+                border-radius: 50%;
+                background: #0b0d3f;
+                box-shadow: 0 0 0 1px #dfe1f4;
+                content: "";
+            }
+        }
+    }
+
+    &-cards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    &-ranking {
+        padding: 8px 20px 14px;
+        font-size: 14px;
+        list-style: none;
+
+        & li {
+            display: flex;
+            justify-content: space-between;
+            padding: 9px 0;
+            border-bottom: 1px solid var(--line);
+
+            &:last-child {
+                border-bottom: 0;
+            }
+        }
+
+        & strong {
+            font-weight: 700;
+            color: #c2181f;
+        }
+    }
+
+    &-note {
+        font-size: 13px;
+        line-height: 1.7;
+        color: var(--muted);
+    }
+}
+
+/* 전송 버튼: 전역 .wrap button:hover의 보라색 글자색보다 우선해 모든 상태에서 흰색을 유지한다 */
+.wrap .seoul-cctv-button-send:is(:hover, :focus, :focus-visible, :active) {
+    color: #fff;
+}
+
+/* 모바일 */
+@media screen and (width < 768px) {
+    .seoul-cctv {
+        &-toc-panel,
+        &-form-grid,
+        &-stats,
+        &-cards {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        &-form-head {
+            flex-wrap: wrap;
+        }
+
+        &-map {
+            height: auto;
+            grid-template-columns: minmax(0, 1fr);
+
+            & iframe {
+                height: 400px;
+            }
+        }
+
+        /* 모바일: 지도 아래에 표시한다 */
+        &-meter {
+            border-top: 1px solid var(--line);
+            border-left: 0;
+        }
+
+        &-panel-head p {
+            display: none;
+        }
+    }
+}
