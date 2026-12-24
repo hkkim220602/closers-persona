@@ -4,7 +4,7 @@
 # shomnu-ai/backend/main.py에서 Persona 관리에 필요한 부분만 옮긴 개발 셸이다.
 # - /login        : Supabase 이메일·비밀번호 로그인 (shomnu-ai main.py와 같은 동작)
 # - /auth/session : 관리자 세션 확인 (shared/auth)
-# - /persona/*    : Persona 관리 API (spokes/guest/persona) ← shomnu-ai로 merge 하는 대상
+# - /persona/*    : Persona 기능별 API (spokes/guest/persona) ← shomnu-ai로 merge 하는 대상
 # 이 파일은 shomnu-ai로 merge 하지 않는다.
 # ========================================
 
@@ -25,11 +25,31 @@ load_dotenv(BASE_DIR / ".env")
 if __package__:
     from .shared.auth.controller.auth_controller import router as auth_router
     from .shared.auth.service.auth_service import is_admin_email, is_lounge_email
-    from .spokes.guest.persona.adapter.inbound.api.v1.router.persona_router import router as persona_router
+    from .spokes.guest.persona.adapter.inbound.api.v1.router import (
+        career_router,
+        compatibility_router,
+        dream_router,
+        horoscope_router,
+        mbti_router,
+        numerology_router,
+        saju_router,
+        self_discovery_router,
+        tarot_router,
+    )
 else:
     from shared.auth.controller.auth_controller import router as auth_router
     from shared.auth.service.auth_service import is_admin_email, is_lounge_email
-    from spokes.guest.persona.adapter.inbound.api.v1.router.persona_router import router as persona_router
+    from spokes.guest.persona.adapter.inbound.api.v1.router import (
+        career_router,
+        compatibility_router,
+        dream_router,
+        horoscope_router,
+        mbti_router,
+        numerology_router,
+        saju_router,
+        self_discovery_router,
+        tarot_router,
+    )
 
 KST = timezone(timedelta(hours=9))
 SUPABASE_URL = os.getenv("SUPABASE_URL", "").strip().rstrip("/")
@@ -44,7 +64,15 @@ app = FastAPI(
     version="1.0.0",
 )
 app.include_router(auth_router)
-app.include_router(persona_router)
+app.include_router(career_router.router)
+app.include_router(compatibility_router.router)
+app.include_router(dream_router.router)
+app.include_router(horoscope_router.router)
+app.include_router(mbti_router.router)
+app.include_router(numerology_router.router)
+app.include_router(saju_router.router)
+app.include_router(self_discovery_router.router)
+app.include_router(tarot_router.router)
 
 FRONTEND_ORIGINS = ["http://127.0.0.1:5173", "http://localhost:5173"]
 

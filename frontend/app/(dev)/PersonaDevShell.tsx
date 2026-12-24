@@ -3,7 +3,7 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { LogIn, LogOut, ShieldCheck, ShieldX } from "lucide-react";
 
-import { AdminPersona } from "@/app/(site)/admin/AdminPersona";
+import { PersonaHealthPanel } from "./PersonaHealthPanel";
 import { SiteTheme } from "@/components/layout/site-theme";
 import { useSession } from "@/stores/session-store";
 
@@ -16,7 +16,7 @@ type AdminCheck = {
 /**
  * Persona 단독 개발 셸 (shomnu-ai로 merge 하지 않는다)
  * - shomnu-ai의 로그인(/api/login) → 관리자 확인(/api/auth/session) 흐름을 그대로 따른다.
- * - 확인이 끝나면 shomnu-ai 관리자 콘솔과 같은 AdminPersona 화면을 보여 준다.
+ * - 확인이 끝나면 현재 단독 서버에서 지원하는 상태 확인 화면을 보여 준다.
  */
 export function PersonaDevShell() {
     const session = useSession((state) => state.session);
@@ -93,7 +93,7 @@ export function PersonaDevShell() {
                         로그아웃
                     </button>
                 </div>
-                <AdminPersona accessToken={accessToken} />
+                <PersonaHealthPanel accessToken={accessToken} />
             </div>
         );
     }
