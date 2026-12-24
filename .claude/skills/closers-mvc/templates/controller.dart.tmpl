@@ -1,0 +1,8 @@
+from fastapi import APIRouter, HTTPException, Query
+
+router = APIRouter(prefix="/__NAME__")
+
+
+@router.get("")
+def __NAME__():
+    return {"message": "__NAME__ programming"}
